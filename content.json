@@ -1,0 +1,823 @@
+{
+  "titulo": "Eureka",
+  "novedades": true,
+  "secciones": [
+    {
+      "titulo": "Física y astronomía",
+      "tipo": "youtube",
+      "canales": [
+        {
+          "nombre": "PBS Space Time",
+          "id": "UC7_gcs09iThXybpVgjHZ_7g",
+          "es": false
+        },
+        {
+          "nombre": "Veritasium",
+          "id": "UCHnyfMqiRRG1u-2MsSQLbXA",
+          "es": false
+        },
+        {
+          "nombre": "minutephysics",
+          "id": "UCUHW94eEFW7hkUMVaZz4eDg",
+          "es": false
+        },
+        {
+          "nombre": "MinutoDeFísica",
+          "id": "UCMnPZh6PyA5PSYoNt0cjuxg",
+          "es": true
+        },
+        {
+          "nombre": "QuantumFracture",
+          "id": "UCbdSYaPD-lr1kW27UJuk8Pw",
+          "es": true
+        },
+        {
+          "nombre": "Por el amor de Higgs",
+          "id": "UCaO_MW-2koFbXqhdyML9jqQ",
+          "es": true
+        },
+        {
+          "nombre": "Ciencia con Fernanda",
+          "url": "https://www.youtube.com/@cienciaconfernanda",
+          "es": true
+        },
+        {
+          "nombre": "Looking Glass Universe",
+          "id": "UCFk__1iexL3T5gvGcMpeHNA",
+          "es": false
+        },
+        {
+          "nombre": "Sixty Symbols",
+          "id": "UCvBqzzvUBLCs8Y7Axb-jZew",
+          "es": false
+        },
+        {
+          "nombre": "DrPhysicsA",
+          "id": "UCIVaddFslWk1TFoKNrvh99Q",
+          "es": false
+        },
+        {
+          "nombre": "Physics but Awesome",
+          "id": "UCuzKr8M2ARiQC9zNGZdzV5g",
+          "es": false
+        },
+        {
+          "nombre": "Arvin Ash",
+          "id": "UCpMcsdZf2KkAnfmxiq2MfMQ",
+          "es": false
+        },
+        {
+          "nombre": "Dr Ben Miles",
+          "id": "UCUeZBocfxALSUdOgNJB5ySA",
+          "es": false
+        },
+        {
+          "nombre": "Cohl Furey",
+          "id": "UCvsmxUuD5ZdOGittaeosXMA",
+          "es": false
+        },
+        {
+          "nombre": "Walter Lewin",
+          "id": "UCiEHVhv0SBMpP75JbzJShqw",
+          "es": false
+        },
+        {
+          "nombre": "Dr Brian Keating",
+          "id": "UCmXH_moPhfkqCk6S3b9RWuw",
+          "es": false
+        },
+        {
+          "nombre": "StarTalk",
+          "id": "UCqoAEDirJPjEUFcF2FklnBA",
+          "es": false
+        },
+        {
+          "nombre": "CERN",
+          "id": "UCrHXK2A9JtiexqwHuWGeSMg",
+          "es": false
+        },
+        {
+          "nombre": "NASA",
+          "id": "UCLA_DiR1FfKNvjuUpBHmylQ",
+          "es": false
+        },
+        {
+          "nombre": "ESA",
+          "id": "UCIBaDdAbGlFDeS33shmlD0A",
+          "es": false
+        },
+        {
+          "nombre": "SETI Institute",
+          "es": false,
+          "id": "UCzQdkHKOTVT_chwgDcau4sg"
+        },
+        {
+          "nombre": "MIT Plasma Science and Fusion Center",
+          "es": false,
+          "id": "UC1bXvv9y1HCOuXkOPT6decw"
+        },
+        {
+          "nombre": "Instituto de Física Teórica IFT",
+          "es": true,
+          "id": "UCk195x4zYdMx4LhqEwhcPng"
+        },
+        {
+          "nombre": "Stanford Institute for Theoretical Physics",
+          "es": false,
+          "id": "UCj2PBh1npuzyQ52qqV9eAmQ"
+        },
+        {
+          "nombre": "International Centre for Theoretical Sciences",
+          "es": false,
+          "id": "UCO3xnVTHzB7l-nc8mABUJIQ"
+        },
+        {
+          "nombre": "Bortle_9",
+          "url": "https://www.youtube.com/@Bortle_9",
+          "es": false
+        },
+        {
+          "nombre": "Amenaza Cósmica",
+          "url": "https://www.youtube.com/@AmenazaC%C3%B3smica",
+          "es": true
+        },
+        {
+          "nombre": "Una Chica Cósmica",
+          "id": "UCpyxq72YC82RQme7LB-XZfQ",
+          "es": true
+        },
+        {
+          "nombre": "Milky Stellar",
+          "es": true,
+          "id": "UCfR59WsSbJOTWU6y6bJ7SEw"
+        },
+        {
+          "nombre": "EO Open Science (ESA)",
+          "id": "UCPnL3aynCQxTOjPttxMiS3Q",
+          "es": false
+        },
+        {
+          "nombre": "Space Telescope Science Institute",
+          "id": "UCQXVf-94-RV7NVTOhVCNTiQ",
+          "es": false
+        }
+      ]
+    },
+    {
+      "titulo": "Divulgación en español",
+      "tipo": "youtube",
+      "canales": [
+        {
+          "nombre": "CdeCiencia",
+          "id": "UC52hytXteCKmuOzMViTK8_w",
+          "es": true
+        },
+        {
+          "nombre": "Date un Voltio",
+          "url": "https://www.youtube.com/c/DateunVoltio",
+          "es": true
+        },
+        {
+          "nombre": "Date un Vlog",
+          "url": "https://www.youtube.com/@DateunVlog",
+          "es": true
+        },
+        {
+          "nombre": "El Robot de Platón",
+          "es": true,
+          "id": "UCaVPhFg-Ax873wvhbNitsrQ"
+        },
+        {
+          "nombre": "CanalDivulgación",
+          "es": true,
+          "id": "UCAi08vpGsxeDRb20qu2EnRw"
+        },
+        {
+          "nombre": "Antroporama",
+          "es": true,
+          "id": "UCGKzjVZGdJ0YmUqg42xfO5w"
+        },
+        {
+          "nombre": "Pero eso es otra Historia",
+          "es": true,
+          "id": "UCBIMW0ZhwULY_x7fdaPRPiQ"
+        },
+        {
+          "nombre": "Aldo Bartra",
+          "es": true,
+          "id": "UCHI9oult-ioRJInomGG1Wxw"
+        },
+        {
+          "nombre": "Javier Fernández Panadero",
+          "es": true,
+          "id": "UC-3eCOJcEWh5HqGEnecac2w"
+        },
+        {
+          "nombre": "CuriosaMente",
+          "url": "https://www.youtube.com/@CuriosaMente",
+          "es": true
+        },
+        {
+          "nombre": "Ciencias aplicadas y experimentación",
+          "id": "UCPhrXomI6jzkrnt54NvbT6w",
+          "es": true
+        },
+        {
+          "nombre": "FECYT ciencia",
+          "es": true,
+          "id": "UCahMCCjLUDjmApt44xQJlbw"
+        },
+        {
+          "nombre": "Museo de la Ciencia de Valladolid",
+          "es": true,
+          "id": "UCBJUD2EDija1iUWOk-kE8Yw"
+        }
+      ]
+    },
+    {
+      "titulo": "Divulgación en inglés",
+      "tipo": "youtube",
+      "canales": [
+        {
+          "nombre": "Kurzgesagt",
+          "url": "https://www.youtube.com/@kurzgesagt",
+          "es": false
+        },
+        {
+          "nombre": "Vsauce",
+          "id": "UC6nSFpj9HTCZ5t-N3Rm3-HA",
+          "es": false
+        },
+        {
+          "nombre": "SmarterEveryDay",
+          "id": "UC6107grRI4m0o2-emgoDnAA",
+          "es": false
+        },
+        {
+          "nombre": "Mark Rober",
+          "url": "https://www.youtube.com/@MarkRober",
+          "es": false
+        },
+        {
+          "nombre": "SciShow",
+          "url": "https://www.youtube.com/@SciShow",
+          "es": false
+        },
+        {
+          "nombre": "TED-Ed",
+          "url": "https://www.youtube.com/@TEDEd",
+          "es": false
+        },
+        {
+          "nombre": "AsapSCIENCE",
+          "url": "https://www.youtube.com/@AsapSCIENCE",
+          "es": false
+        },
+        {
+          "nombre": "It's Okay To Be Smart",
+          "url": "https://www.youtube.com/@itsokaytobesmart",
+          "es": false
+        },
+        {
+          "nombre": "Physics Girl",
+          "url": "https://www.youtube.com/@physicsgirl",
+          "es": false
+        },
+        {
+          "nombre": "CrashCourse",
+          "id": "UCX6b17PVsYBQ0ip5gyeme-Q",
+          "es": false
+        },
+        {
+          "nombre": "The Royal Institution",
+          "url": "https://www.youtube.com/@TheRoyalInstitution",
+          "es": false
+        },
+        {
+          "nombre": "Quanta Science Channel",
+          "id": "UCTpmmkp1E4nmZqWPS-dl5bg",
+          "es": false
+        },
+        {
+          "nombre": "World Science Festival",
+          "id": "UCShHFwKyhcDo3g7hr4f1R8A",
+          "es": false
+        },
+        {
+          "nombre": "World Science U",
+          "id": "UCgzD7Qo3ea6fer_QdtBVJng",
+          "es": false
+        },
+        {
+          "nombre": "New Scientist",
+          "es": false,
+          "id": "UCt5OA3LingpZBeEyPYmputQ"
+        },
+        {
+          "nombre": "Science Magazine",
+          "es": false,
+          "id": "UCv0aU2eKry3kdSTnFa8QAWA"
+        },
+        {
+          "nombre": "The Rest Is Science",
+          "es": false,
+          "id": "UCThg2IH7bNbIQF0hmXA9ECw"
+        },
+        {
+          "nombre": "Simons Foundation",
+          "id": "UCZVjCmJOQRpAQ_EruAIPqXg",
+          "es": false
+        },
+        {
+          "nombre": "Foresight Institute",
+          "es": false,
+          "id": "UCg5UVUMqXeCQ03MelT_RXMg"
+        },
+        {
+          "nombre": "STEM in Motion",
+          "id": "UCLPhWMHnvbPDbuC0rQnpRHg",
+          "es": false
+        },
+        {
+          "nombre": "Robert Murray-Smith",
+          "id": "UC4AkVj-qnJxNtKuz3rkq16A",
+          "es": false
+        },
+        {
+          "nombre": "MIT Curiosity Correspondents",
+          "es": false,
+          "id": "UCQPQtw_gymSs64ql5-M1F1g"
+        },
+        {
+          "nombre": "Ask MIT Climate",
+          "es": false,
+          "id": "UCcXBsU9G9RjVKQQ5aXViayQ"
+        },
+        {
+          "nombre": "Khan Academy",
+          "url": "https://www.youtube.com/@khanacademy",
+          "es": false
+        },
+        {
+          "nombre": "SciShow Kids",
+          "url": "https://www.youtube.com/@SciShowKids",
+          "es": false
+        }
+      ]
+    },
+    {
+      "titulo": "Química, biología y evolución",
+      "tipo": "youtube",
+      "canales": [
+        {
+          "nombre": "Reacciona Explota",
+          "id": "UCpymQYvlXt2ZEcqwncmFjLw",
+          "es": true
+        },
+        {
+          "nombre": "Periodic Videos",
+          "url": "https://www.youtube.com/@periodicvideos",
+          "es": false
+        },
+        {
+          "nombre": "PBS Eons",
+          "url": "https://www.youtube.com/@eons",
+          "es": false
+        },
+        {
+          "nombre": "Tyler DeWitt",
+          "es": false,
+          "id": "UCdrThXNA8MydAbDilXRONfg"
+        },
+        {
+          "nombre": "Amoeba Sisters",
+          "es": false,
+          "id": "UCb2GCoLSBXjmI_Qj1vk-44g"
+        },
+        {
+          "nombre": "La Hiperactina",
+          "es": true,
+          "id": "UCV5G678sZwW5IcF3pCfRbHQ"
+        },
+        {
+          "nombre": "Museo de la Evolución Humana",
+          "id": "UC8Zv_n1UC29puLSANUZCcSw",
+          "es": true
+        },
+        {
+          "nombre": "Project CETI",
+          "id": "UClfSkFo67HQ93JxEz-Cfzhw",
+          "es": false
+        },
+        {
+          "nombre": "Andrew Huberman",
+          "id": "UC2D2CMWXMOVWx7giW1n3LIg",
+          "es": false
+        }
+      ]
+    },
+    {
+      "titulo": "Matemáticas",
+      "tipo": "youtube",
+      "canales": [
+        {
+          "nombre": "3Blue1Brown",
+          "url": "https://www.youtube.com/@3blue1brown",
+          "es": false
+        },
+        {
+          "nombre": "Numberphile",
+          "url": "https://www.youtube.com/@numberphile",
+          "es": false
+        },
+        {
+          "nombre": "Mathologer",
+          "id": "UC1_uAIS3r8Vu6JjXWvastJg",
+          "es": false
+        },
+        {
+          "nombre": "Hannah Fry",
+          "es": false,
+          "id": "UCsX5upzW0Tk2riDY1WB887w"
+        },
+        {
+          "nombre": "Derivando",
+          "url": "https://www.youtube.com/@Derivando",
+          "es": true
+        },
+        {
+          "nombre": "Matemáticas TOP",
+          "id": "UCGAy6EGlDa2AqvW6fVc3cow",
+          "es": true
+        },
+        {
+          "nombre": "Mates Mike",
+          "id": "UC-_kZ3UZBsnCWJEVr8ysMww",
+          "es": true
+        },
+        {
+          "nombre": "Lemnismath",
+          "id": "UC-ihtKdODqNE7iPISJD3DnA",
+          "es": true
+        },
+        {
+          "nombre": "No todo es matemáticas",
+          "url": "https://www.youtube.com/@notodoesmatematicas",
+          "es": true
+        },
+        {
+          "nombre": "Matemáticas Profe Alex",
+          "es": true,
+          "id": "UCanMxWvOoiwtjLYm08Bo8QQ"
+        },
+        {
+          "nombre": "Unicoos",
+          "es": true,
+          "id": "UC3RYy7GbMHDvPQGCdAh3H5g"
+        },
+        {
+          "nombre": "EpsilonDelta",
+          "es": false,
+          "id": "UCNG4vz3BYYYQNJ_luLu6axg"
+        },
+        {
+          "nombre": "Mathematics with Juan",
+          "es": false,
+          "id": "UCHxGfKcwhAsIl5FdZrzZ3Zw"
+        },
+        {
+          "nombre": "Keith Devlin",
+          "es": false,
+          "id": "UCvUNdjLHknRo1UrbVzojwiQ"
+        },
+        {
+          "nombre": "Alvaro Lozano-Robledo",
+          "url": "https://www.youtube.com/@mathandcobb",
+          "es": false
+        },
+        {
+          "nombre": "Harvard Mathematics",
+          "id": "UCZgHOeJBfMKOZ5PMlZysy8Q",
+          "es": false
+        },
+        {
+          "nombre": "Oxford Mathematics",
+          "id": "UCLnGGRG__uGSPLBLzyhg8dQ",
+          "es": false
+        },
+        {
+          "nombre": "princetonmathematics",
+          "es": false,
+          "id": "UCVKtRsfK1QPyHRP2QupyddQ"
+        },
+        {
+          "nombre": "Hausdorff Center for Mathematics",
+          "id": "UC2F-j2KMho0zVWIPFKWoXoA",
+          "es": false
+        },
+        {
+          "nombre": "MatheonBerlin",
+          "es": false,
+          "id": "UCt5ol-iUZjHIHQlLkVbHZUg"
+        },
+        {
+          "nombre": "INI Seminar Room 1",
+          "es": false,
+          "id": "UCGc4QqRcj5ApgXYhVkhaRpw"
+        },
+        {
+          "nombre": "International Mathematical Union",
+          "id": "UCMHLun6jd-cMPnXhc2JqWPw",
+          "es": false
+        }
+      ]
+    },
+    {
+      "titulo": "Ciencia de la computación",
+      "tipo": "youtube",
+      "canales": [
+        {
+          "nombre": "Computerphile",
+          "url": "https://www.youtube.com/@Computerphile",
+          "es": false
+        },
+        {
+          "nombre": "MIT CSAIL",
+          "url": "https://www.youtube.com/@MITCSAIL",
+          "es": false
+        },
+        {
+          "nombre": "sentdex",
+          "url": "https://www.youtube.com/@sentdex",
+          "es": false
+        }
+      ]
+    },
+    {
+      "titulo": "Universidades e instituciones",
+      "tipo": "youtube",
+      "canales": [
+        {
+          "nombre": "Institute for Advanced Study",
+          "es": false,
+          "id": "UC8aRaZ6_0weiS50pvCmo0pw"
+        },
+        {
+          "nombre": "MIT",
+          "url": "https://www.youtube.com/@mit",
+          "es": false
+        },
+        {
+          "nombre": "MIT OpenCourseWare",
+          "url": "https://www.youtube.com/@mitocw",
+          "es": false
+        },
+        {
+          "nombre": "MIT Video Productions",
+          "id": "UCjSXSHPOU4Dr94ENpf2YAiw",
+          "es": false
+        },
+        {
+          "nombre": "MIT Open Learning",
+          "es": false,
+          "id": "UCN0QBfKk0ZSytyX_16M11fA"
+        },
+        {
+          "nombre": "MITx Videos",
+          "id": "UCTBMWu8yshnAmpzR3MoJFtw",
+          "es": false
+        },
+        {
+          "nombre": "MIT Bootcamps",
+          "es": false,
+          "id": "UCPonD0FH2WNnEXyTsYiLWMw"
+        },
+        {
+          "nombre": "MIT Residential Education in Open Learning",
+          "es": false,
+          "id": "UCw7VmdhWf3bblzjaEOA4Dng"
+        },
+        {
+          "nombre": "Stanford",
+          "id": "UC-EnprmCZ3OXyAoG7vjVNCA",
+          "es": false
+        },
+        {
+          "nombre": "Caltech",
+          "url": "https://www.youtube.com/@caltech",
+          "es": false
+        },
+        {
+          "nombre": "Khan Academy Partners",
+          "url": "https://www.youtube.com/@khanacademypartners6264",
+          "es": false
+        }
+      ]
+    },
+    {
+      "titulo": "Cursos y clases",
+      "tipo": "youtube",
+      "orden": "lista",
+      "novedades": false,
+      "canales": [
+        {
+          "nombre": "Theoretical Minimum · Mecánica cuántica (Susskind)",
+          "playlist": "PL701CD168D02FF56F",
+          "es": false
+        }
+      ]
+    },
+    {
+      "titulo": "Ideas y conferencias",
+      "tipo": "youtube",
+      "novedades": false,
+      "canales": [
+        {
+          "nombre": "Big Think",
+          "url": "https://www.youtube.com/@bigthink",
+          "es": false
+        },
+        {
+          "nombre": "The Well",
+          "es": false,
+          "id": "UCz7Gx6wLCiPw3F-AmXUvH8w"
+        },
+        {
+          "nombre": "Institute of Art and Ideas",
+          "es": false,
+          "id": "UCTsiZiMomJo6FOyiBaFeaIw"
+        },
+        {
+          "nombre": "Sam Harris",
+          "url": "https://www.youtube.com/@samharrisorg",
+          "es": false
+        },
+        {
+          "nombre": "Jordan B Peterson",
+          "url": "https://www.youtube.com/@JordanBPeterson",
+          "es": false
+        },
+        {
+          "nombre": "John Templeton Foundation",
+          "es": false,
+          "id": "UCMJ6QeJUbCUuhOSYZadF7sA"
+        },
+        {
+          "nombre": "TEDx Talks",
+          "url": "https://www.youtube.com/@TEDx",
+          "es": false
+        },
+        {
+          "nombre": "Talks at Google",
+          "url": "https://www.youtube.com/@talksatgoogle",
+          "es": false
+        },
+        {
+          "nombre": "Fundación Rafael del Pino",
+          "url": "https://www.youtube.com/@fundacionrdelpino",
+          "es": true
+        }
+      ]
+    },
+    {
+      "titulo": "Documentales",
+      "tipo": "youtube",
+      "canales": [
+        {
+          "nombre": "DW Documental",
+          "url": "https://www.youtube.com/@DWDocumental",
+          "es": true
+        }
+      ]
+    },
+    {
+      "titulo": "🌱 Naturaleza, huerto y agricultura",
+      "tipo": "youtube",
+      "novedades": false,
+      "canales": [
+        {
+          "nombre": "Animal life",
+          "id": "UC4yDgncqWa-Ltq6MiN-GG5w",
+          "es": false
+        },
+        {
+          "nombre": "ANIMAL WILD",
+          "url": "https://www.youtube.com/@ale-t6k2f",
+          "es": false
+        },
+        {
+          "nombre": "National Geographic",
+          "id": "UCpVm7bg6pXKo1Pr6k5kxG9A",
+          "es": false
+        },
+        {
+          "nombre": "Kiss the Ground",
+          "id": "UCc7HM-7sBLaxWhhOzAkf04A",
+          "es": false
+        },
+        {
+          "nombre": "Soil Food Web",
+          "id": "UCSAU5ludwNyqMHBaR1ZfheQ",
+          "es": false
+        },
+        {
+          "nombre": "Primitive Technology",
+          "url": "https://www.youtube.com/@primitivetechnology9550",
+          "es": false
+        },
+        {
+          "nombre": "Bosco di Ogigia",
+          "id": "UCiBSoOIpMFTbfXHqg5iRIPQ",
+          "es": false
+        },
+        {
+          "nombre": "Natural Buildings",
+          "id": "UCuGfdnQmMDzZ0OblDST6mRA",
+          "es": false
+        },
+        {
+          "nombre": "R3Foresta",
+          "url": "https://www.youtube.com/@r3foresta",
+          "es": true
+        },
+        {
+          "nombre": "Setas Canarias",
+          "es": true,
+          "id": "UCeAXU_tBNxmRMJ0B-azI51w"
+        },
+        {
+          "nombre": "La Huertina De Toni",
+          "es": true,
+          "id": "UCeSrniddGxZzgMYMojdBZBA"
+        },
+        {
+          "nombre": "Cosas del Jardin",
+          "es": true,
+          "id": "UCTXy0hGmwjnoCPYn7zJ4RyQ"
+        },
+        {
+          "nombre": "Personal GARDEN Shopper",
+          "url": "https://www.youtube.com/@personalGARDENshopper",
+          "es": false
+        },
+        {
+          "nombre": "Gardening In Canada",
+          "es": false,
+          "id": "UChojGgtJd_Rlj4sqkiSIpPA"
+        },
+        {
+          "nombre": "Estación Agroecológica de Vieiro",
+          "es": true,
+          "id": "UCF4A6FcWy8ZtwSYD40uV1IQ"
+        },
+        {
+          "nombre": "Open Agriculture Learning Series",
+          "es": false,
+          "id": "UCf2kXg5rvnOUqcRg041xZzQ"
+        },
+        {
+          "nombre": "Lombriz MX",
+          "es": true,
+          "id": "UCvlE8dwU2Js413qrzU4HhDQ"
+        }
+      ]
+    },
+    {
+      "titulo": "Ciencias alternativas",
+      "tipo": "youtube",
+      "novedades": false,
+      "canales": [
+        {
+          "nombre": "CACHETADA",
+          "id": "UCyvYUEcpUKi8P5gY5u1Patg",
+          "es": true
+        },
+        {
+          "nombre": "Gaia",
+          "id": "UCFVqzO9_qHVckKqNC95o9tw",
+          "es": false
+        },
+        {
+          "nombre": "Area52",
+          "id": "UCvQ_EDuk8w67a2UkCS1ptbA",
+          "es": false
+        }
+      ]
+    },
+    {
+      "titulo": "Podcast · Coffee Break: Señal y Ruido",
+      "tipo": "podcast",
+      "buscar": "Coffee Break Señal y Ruido"
+    },
+    {
+      "titulo": "Podcast · A hombros de gigantes",
+      "tipo": "podcast",
+      "buscar": "A hombros de gigantes Radio 5"
+    },
+    {
+      "titulo": "Podcast · Materia Oscura",
+      "tipo": "podcast",
+      "buscar": "Materia Oscura ABC"
+    }
+  ]
+}
