@@ -54,16 +54,37 @@ window.__nativeResolve = (id, ok, status, b64) => {
   for (let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
   p.resolve(new TextDecoder('utf-8').decode(bytes));
 };
+/**
+ * Limita cuántas descargas van a la vez. Con 140 canales no se pueden lanzar todas de golpe:
+ * la parte nativa tiene 6 hilos y el resto esperaba en cola hasta caducar.
+ * El tiempo límite empieza a contar cuando la petición sale de verdad, no cuando se encola.
+ */
+function makeLimiter(n) {
+  let active = 0;
+  const queue = [];
+  const next = () => {
+    if (active >= n || !queue.length) return;
+    active++;
+    const { fn, resolve, reject } = queue.shift();
+    fn().then(resolve, reject).finally(() => { active--; next(); });
+  };
+  return (fn) => new Promise((resolve, reject) => { queue.push({ fn, resolve, reject }); next(); });
+}
+const netLimit = makeLimiter(4); // RSS, búsquedas, podcasts
+const durLimit = makeLimiter(2); // páginas pesadas de duraciones (en segundo plano)
+
+function nativeCall(method, url, headers, ms) {
+  return new Promise((resolve, reject) => {
+    const id = ++seq;
+    pending.set(id, { resolve, reject });
+    window.EurekaNative[method](id, url, JSON.stringify(headers));
+    setTimeout(() => { if (pending.has(id)) { pending.delete(id); reject(new Error('timeout')); } }, ms);
+  });
+}
+
 function httpGet(url, headers = {}) {
-  if (window.EurekaNative) {
-    return new Promise((resolve, reject) => {
-      const id = ++seq;
-      pending.set(id, { resolve, reject });
-      window.EurekaNative.fetch(id, url, JSON.stringify(headers));
-      setTimeout(() => { if (pending.has(id)) { pending.delete(id); reject(new Error('timeout')); } }, 25000);
-    });
-  }
-  return fetch(url).then((r) => { if (!r.ok) throw new Error('HTTP ' + r.status); return r.text(); });
+  if (window.EurekaNative) return netLimit(() => nativeCall('fetch', url, headers, 30000));
+  return netLimit(() => fetch(url).then((r) => { if (!r.ok) throw new Error('HTTP ' + r.status); return r.text(); }));
 }
 const parseXml = (xml) => new DOMParser().parseFromString(xml, 'application/xml');
 
@@ -111,12 +132,7 @@ function channelId(canal) {
 async function channelDurations(id, url = `https://www.youtube.com/channel/${id}/videos`) {
   // En la tele lo extrae el código nativo (la página pesa 1-2 MB); en el navegador, aquí mismo.
   if (window.EurekaNative?.fetchYtDurations) {
-    return new Promise((resolve, reject) => {
-      const rid = ++seq;
-      pending.set(rid, { resolve: (txt) => resolve(JSON.parse(txt || '{}')), reject });
-      window.EurekaNative.fetchYtDurations(rid, url, JSON.stringify(YT_HEADERS));
-      setTimeout(() => { if (pending.has(rid)) { pending.delete(rid); reject(new Error('timeout')); } }, 30000);
-    });
+    return durLimit(() => nativeCall('fetchYtDurations', url, YT_HEADERS, 45000)).then((txt) => JSON.parse(txt || '{}'));
   }
   const html = await httpGet(url, YT_HEADERS);
   const m = html.match(/var ytInitialData = (\{.*?\});<\/script>/s);
@@ -166,12 +182,32 @@ async function playlistVideos(canal) {
   });
 }
 
+/** Aplica duraciones y quita Shorts (lo que no está en la pestaña Vídeos, salvo lo muy reciente). */
+function applyDurations(videos, durs) {
+  if (!durs || !Object.keys(durs).length) return videos;
+  const fresh = Date.now() - 12 * HOUR;
+  return videos.filter((v) => v.id in durs || Date.parse(v.fecha) > fresh)
+    .map((v) => ({ ...v, duracion: durs[v.id] || '' }));
+}
+
+const durRequested = new Set();
+/** Pide las duraciones de un canal en segundo plano y, al llegar, actualiza las tarjetas ya pintadas. */
+function refreshDurations(id) {
+  if (durRequested.has(id)) return;
+  durRequested.add(id);
+  channelDurations(id).then((durs) => {
+    if (!Object.keys(durs).length) return;
+    store.set('dur:' + id, durs);
+    patchDurations(durs);
+  }).catch((e) => console.warn('Duraciones', id, e));
+}
+
 async function youtubeVideos(canal) {
   if (canal.playlist) return playlistVideos(canal);
   const id = await channelId(canal);
-  return cached('yt2:' + id, 3 * HOUR, async () => {
+  const videos = await cached('rss:' + id, 3 * HOUR, async () => {
     const doc = parseXml(await httpGet('https://www.youtube.com/feeds/videos.xml?channel_id=' + id));
-    let videos = [...doc.getElementsByTagNameNS(NS.atom, 'entry')].map((e) => {
+    return [...doc.getElementsByTagNameNS(NS.atom, 'entry')].map((e) => {
       const vid = e.getElementsByTagNameNS(NS.yt, 'videoId')[0]?.textContent;
       return {
         tipo: 'video',
@@ -183,17 +219,10 @@ async function youtubeVideos(canal) {
         img: `https://i.ytimg.com/vi/${vid}/hqdefault.jpg`,
       };
     }).filter((v) => v.id && !/#shorts?\b/i.test(v.titulo));
-
-    let durs = {};
-    try { durs = await cached('dur:' + id, 12 * HOUR, () => channelDurations(id)); } catch (e) { console.warn('Duraciones', canal.nombre, e); }
-    if (Object.keys(durs).length) {
-      const fresh = Date.now() - 12 * HOUR;
-      // Fuera Shorts: lo que no está en la pestaña Vídeos (salvo vídeos más nuevos que la caché)
-      videos = videos.filter((v) => v.id in durs || Date.parse(v.fecha) > fresh)
-        .map((v) => ({ ...v, duracion: durs[v.id] || '' }));
-    }
-    return videos;
   });
+  const hit = store.get('dur:' + id);
+  if (!hit || Date.now() - hit.t > 12 * HOUR) refreshDurations(id);
+  return applyDurations(videos, hit?.v);
 }
 
 /** Tendencia: visualizaciones por hora, con penalización por antigüedad (estilo Hacker News). */
@@ -275,6 +304,22 @@ function createRow(sec) {
   track.innerHTML = Array.from({ length: 7 }, () => `<div class="card skeleton ${shape}"><div class="thumb"></div><div class="label"></div></div>`).join('');
   $('#rows').appendChild(el);
   return { sec, el, track, items: [] };
+}
+
+/** Cuando llegan duraciones nuevas, rellena las pastillas de las tarjetas que ya están en pantalla. */
+function patchDurations(durs) {
+  let changed = false;
+  for (const r of ui.rows) {
+    r.items.forEach((it, i) => {
+      if (it.tipo === 'video' && durs[it.id] && it.duracion !== durs[it.id]) {
+        it.duracion = durs[it.id];
+        const old = r.track.children[i];
+        if (old) { const neu = cardEl(it); if (old.classList.contains('focused')) neu.classList.add('focused'); r.track.replaceChild(neu, old); }
+        changed = true;
+      }
+    });
+  }
+  if (changed) { const it = currentItem(); if (it) updateHero(it); }
 }
 
 function cardEl(item) {
