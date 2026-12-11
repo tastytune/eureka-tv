@@ -367,6 +367,7 @@ const currentItem = () => ui.rows[ui.row]?.items[ui.cols[ui.row] || 0];
 
 function applyFocus() {
   document.querySelectorAll('.card.focused').forEach((e) => e.classList.remove('focused'));
+  if (ui.headerFocus || searchInputFocused()) return;
   const r = ui.rows[ui.row];
   if (!r || !r.items.length) return;
   const col = Math.min(ui.cols[ui.row] || 0, r.items.length - 1);
@@ -382,6 +383,7 @@ function moveRow(d) {
   let i = ui.row;
   do { i += d; } while (i >= 0 && i < ui.rows.length && !ui.rows[i].items.length);
   if (i >= 0 && i < ui.rows.length) { ui.row = i; applyFocus(); }
+  else if (i < 0) focusHeader();
 }
 function moveCol(d) {
   const r = ui.rows[ui.row];
@@ -398,7 +400,7 @@ function updateHero(item) {
   heroTimer = setTimeout(() => {
     $('#heroSource').textContent = (item.tipo === 'audio' ? '🎧  ' : '▶  ') + item.fuente;
     $('#heroTitle').textContent = item.titulo;
-    $('#heroMeta').textContent = [relDate(item.fecha), fmtDur(item.duracion), fmtViews(item.vistas),
+    $('#heroMeta').textContent = [item.fechaTxt || relDate(item.fecha), fmtDur(item.duracion), fmtViews(item.vistas) || item.vistasTxt,
       item.tipo === 'video' ? 'OK para ver en YouTube' : 'OK para escuchar'].filter(Boolean).join('  ·  ');
     $('#heroDesc').textContent = item.descripcion || '';
     $('#heroImg').style.backgroundImage = item.img ? `url("${item.img}")` : 'none';
@@ -483,9 +485,145 @@ audio.addEventListener('timeupdate', () => {
 audio.addEventListener('ended', () => { store.set('pos:' + audio.dataset.src, 0); removeHistory(audio.dataset.src); });
 document.addEventListener('visibilitychange', () => { if (!document.hidden) refreshHistory(); });
 
+/* ---------------- Búsqueda ---------------- */
+const searchInput = $('#searchInput');
+const searchInputFocused = () => document.activeElement === searchInput;
+const normTxt = (s) => (s || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
+
+function focusHeader() {
+  ui.headerFocus = true;
+  $('#searchBtn').classList.add('focused');
+  applyFocus();
+}
+function leaveHeader() {
+  ui.headerFocus = false;
+  $('#searchBtn').classList.remove('focused');
+  applyFocus();
+}
+function openSearchBar() {
+  ui.headerFocus = false;
+  $('#searchBtn').classList.remove('focused');
+  $('#searchBtn').classList.add('hidden');
+  $('#searchBar').classList.remove('hidden');
+  searchInput.value = ui.lastQuery || '';
+  searchInput.focus(); // en la tele, OK sobre el campo abre el teclado
+  applyFocus();
+}
+function closeSearchBar() {
+  searchInput.blur();
+  $('#searchBar').classList.add('hidden');
+  $('#searchBtn').classList.remove('hidden');
+  applyFocus();
+}
+
+/** Todo lo descargado de tus canales y podcasts (caché local), para buscar al instante. */
+function localIndex() {
+  const out = [], seen = new Set();
+  const add = (it) => { const k = keyOf(it); if (k && !seen.has(k)) { seen.add(k); out.push(it); } };
+  (ui.home?.rows || ui.rows).forEach((r) => r.items.forEach(add));
+  for (let i = 0; i < localStorage.length; i++) {
+    const k = localStorage.key(i);
+    const m = k && k.match(/^eureka:(rss|pl|ep):(.*)$/);
+    if (!m) continue;
+    try {
+      let items = JSON.parse(localStorage.getItem(k)).v || [];
+      if (m[1] === 'rss') items = applyDurations(items, store.get('dur:' + m[2])?.v);
+      items.forEach(add);
+    } catch { /* entrada rota */ }
+  }
+  return out;
+}
+function searchLocal(q) {
+  const terms = normTxt(q).split(/\s+/).filter(Boolean);
+  return localIndex()
+    .filter((it) => { const t = normTxt(`${it.titulo} ${it.fuente}`); return terms.every((w) => t.includes(w)); })
+    .sort(byDate).slice(0, 40);
+}
+
+/** Búsqueda general en YouTube (página de resultados, como hace el navegador). */
+async function searchYouTube(q) {
+  const html = await httpGet('https://www.youtube.com/results?hl=es&gl=ES&search_query=' + encodeURIComponent(q), YT_HEADERS);
+  const m = html.match(/var ytInitialData = (\{.*?\});<\/script>/s);
+  if (!m) return [];
+  const out = [], seen = new Set();
+  const push = (v) => { if (v.id && !seen.has(v.id)) { seen.add(v.id); out.push({ tipo: 'video', img: `https://i.ytimg.com/vi/${v.id}/hqdefault.jpg`, ...v }); } };
+  (function walk(o) {
+    if (!o || typeof o !== 'object' || out.length >= 30) return;
+    if (o.videoRenderer) {
+      const v = o.videoRenderer;
+      if (v.lengthText) push({ // sin duración = directo; los Shorts usan otro formato y no entran
+        id: v.videoId,
+        titulo: (v.title?.runs || []).map((r) => r.text).join(''),
+        fuente: v.ownerText?.runs?.[0]?.text || 'YouTube',
+        duracion: v.lengthText.simpleText || '',
+        vistasTxt: v.viewCountText?.simpleText || '',
+        fechaTxt: v.publishedTimeText?.simpleText || '',
+      });
+      return;
+    }
+    if (o.lockupViewModel?.contentType === 'LOCKUP_CONTENT_TYPE_VIDEO') {
+      const l = o.lockupViewModel, md = l.metadata?.lockupMetadataViewModel;
+      const s = JSON.stringify(l);
+      push({
+        id: l.contentId,
+        titulo: md?.title?.content || '',
+        fuente: (s.match(/"metadataParts":\[\{"text":\{"content":"([^"]+)"/) || [])[1] || 'YouTube',
+        duracion: (s.match(/"thumbnailBadgeViewModel":\{.{0,300}?"text":"(\d+(?::\d\d)+)"/) || [])[1] || '',
+      });
+      return;
+    }
+    for (const k in o) walk(o[k]);
+  })(JSON.parse(m[1]));
+  return out;
+}
+
+/** Cambia las filas de inicio por las de resultados (Atrás vuelve a inicio). */
+function showSearchResults(q) {
+  ui.lastQuery = q;
+  if (!ui.home) {
+    ui.home = { rows: ui.rows, row: ui.row, cols: ui.cols, nodes: [...$('#rows').children] };
+  }
+  $('#rows').replaceChildren();
+  ui.rows = [
+    createRow({ titulo: `En Eureka · “${q}”`, tipo: 'busqueda' }),
+    createRow({ titulo: `En YouTube · “${q}”`, tipo: 'busqueda' }),
+  ];
+  ui.row = 0; ui.cols = []; ui.userMoved = false;
+  $('#heroSource').textContent = '🔍  Búsqueda';
+  $('#heroTitle').textContent = `Buscando “${q}”…`;
+  $('#heroMeta').textContent = ''; $('#heroDesc').textContent = ''; $('#heroImg').style.backgroundImage = 'none';
+  let done = 0;
+  const finish = () => {
+    if (++done === 2 && ui.rows.every((r) => !r.items.length)) {
+      $('#heroTitle').textContent = `Sin resultados para “${q}”`;
+      $('#heroMeta').textContent = 'Pulsa Atrás para volver';
+    }
+  };
+  fillRow(0, searchLocal(q), false); finish();
+  searchYouTube(q).then((items) => fillRow(1, items, false))
+    .catch(() => { fillRow(1, [], false); showMsg('No se pudo buscar en YouTube'); })
+    .finally(finish);
+}
+function exitSearchResults() {
+  if (!ui.home) return;
+  $('#rows').replaceChildren(...ui.home.nodes);
+  ({ rows: ui.rows, row: ui.row, cols: ui.cols } = ui.home);
+  ui.home = null;
+  applyFocus();
+}
+function submitSearch() {
+  const q = searchInput.value.trim();
+  if (!q) return;
+  closeSearchBar();
+  showSearchResults(q);
+}
+
 /* ---------------- Mando ---------------- */
 window.eurekaBack = () => {
   if (ui.player) { closePlayer(); return true; }
+  if (searchInputFocused() || !$('#searchBar').classList.contains('hidden')) { closeSearchBar(); return true; }
+  if (ui.headerFocus) { leaveHeader(); return true; }
+  if (ui.home) { exitSearchResults(); return true; }
   const first = firstRow();
   if (ui.row !== first || (ui.cols[ui.row] || 0) !== 0) {
     ui.cols[ui.row] = 0; ui.row = first; ui.cols[first] = 0; applyFocus();
@@ -497,6 +635,19 @@ window.eurekaPause = () => { if (!audio.paused) audio.pause(); };
 
 document.addEventListener('keydown', (e) => {
   const k = e.key;
+  if (searchInputFocused()) {
+    // Con el campo vacío, OK abre el teclado de la tele; con texto (o "Buscar" en el teclado), busca
+    if (k === 'Enter' && searchInput.value.trim()) { e.preventDefault(); submitSearch(); }
+    else if (k === 'ArrowDown' || k === 'Escape') { e.preventDefault(); closeSearchBar(); }
+    return; // el resto de teclas van al campo de texto
+  }
+  if (ui.headerFocus && !ui.player) {
+    e.preventDefault();
+    if (k === 'Enter' || k === ' ') openSearchBar();
+    else if (k === 'ArrowDown' || k === 'Escape' || k === 'Backspace') leaveHeader();
+    return;
+  }
+  if (k === 'BrowserSearch' || k === '/') { e.preventDefault(); openSearchBar(); return; }
   let handled = true;
   if (k === 'MediaPlayPause' || e.keyCode === 179) togglePlay();
   else if (ui.player) {
