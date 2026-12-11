@@ -4,7 +4,8 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Eureka</title>
-  <link rel="stylesheet" href="styles.css">
+  <!-- ?v= para que la tele no use una versión vieja guardada en caché -->
+  <script>window.EUREKA_V = Date.now(); document.write('<link rel="stylesheet" href="styles.css?v=' + window.EUREKA_V + '">');</script>
 </head>
 <body>
   <header class="hero">
@@ -56,6 +57,6 @@
   </div>
 
   <audio id="audio" preload="none"></audio>
-  <script src="app.js"></script>
+  <script>document.write('<script src="app.js?v=' + window.EUREKA_V + '"><\/script>');</script>
 </body>
 </html>
