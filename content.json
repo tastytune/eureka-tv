@@ -3,6 +3,48 @@
   "novedades": true,
   "secciones": [
     {
+      "titulo": "⭐ Favoritos",
+      "tipo": "youtube",
+      "arriba": true,
+      "canales": [
+        {
+          "nombre": "El Efecto Xalamito",
+          "id": "UCAYcac3ZGo7OiQIDBr019Aw",
+          "es": true
+        },
+        {
+          "nombre": "Estefania Coluccio Leskow",
+          "id": "UCH1BLlbaKU8A1yNenuyfkdA",
+          "es": true
+        },
+        {
+          "nombre": "Mago Moebius",
+          "id": "UCD4sHsVSbljdXjVoHF0k4QA",
+          "es": true
+        },
+        {
+          "nombre": "Adrian Solberg",
+          "id": "UCbiGR8TnPVm45NpGjSHKrSA",
+          "es": true
+        },
+        {
+          "nombre": "OMAI · Matemáticas para Ingeniería",
+          "id": "UCoQWEgwhPE7oSmzIPrYC-gQ",
+          "es": true
+        },
+        {
+          "nombre": "Delcopond",
+          "id": "UC7UDHDFxbetQy1YTbLxYPmw",
+          "es": true
+        },
+        {
+          "nombre": "In The Easy Way",
+          "id": "UCTOze6d5c9KrRkRTVPwyp2g",
+          "es": false
+        }
+      ]
+    },
+    {
       "titulo": "Física y astronomía",
       "tipo": "youtube",
       "canales": [

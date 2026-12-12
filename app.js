@@ -718,11 +718,13 @@ async function init() {
   // "novedades": false en una sección la deja fuera de la fila Novedades (p. ej. canales en inglés)
   const allChannels = cfg.secciones.filter((s) => s.tipo === 'youtube' && s.novedades !== false).flatMap((s) => s.canales)
     .filter((c) => { const k = c.id || c.url; if (seen.has(k)) return false; seen.add(k); return true; });
+  // Secciones con "arriba": true (p. ej. Favoritos) van antes de Tendencias y Novedades
   const sections = [
     { titulo: '▶ Seguir viendo', tipo: 'historial' },
+    ...cfg.secciones.filter((s) => s.arriba),
     ...(cfg.tendencias !== false ? [{ titulo: '🔥 Tendencias', tipo: 'tendencias' }] : []),
     ...(cfg.novedades !== false ? [{ titulo: 'Novedades', tipo: 'novedades' }] : []),
-    ...cfg.secciones,
+    ...cfg.secciones.filter((s) => !s.arriba),
   ];
   ui.rows = sections.map(createRow);
   sections.forEach((sec, i) => loadSection(sec, allChannels)
