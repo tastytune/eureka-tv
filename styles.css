@@ -148,3 +148,12 @@ body {
   flex: 1; border: 0; outline: 0; background: transparent;
   font: 600 1.25rem system-ui, sans-serif; color: #0b0d12;
 }
+
+/* ---------- Calendario del cielo ---------- */
+.thumb.ev {
+  display: flex; align-items: center; justify-content: space-between; padding: 0 1.4rem;
+  background: radial-gradient(circle at 20% 30%, #2b3d6b 0%, #141a2e 60%, #0b0f1c 100%);
+}
+.ev-icon { font-size: 3.4rem; }
+.ev-date { display: flex; flex-direction: column; align-items: flex-end; color: #c4cad1; font-size: 1rem; text-transform: capitalize; }
+.ev-date b { font-size: 2.8rem; line-height: 1; color: #f3efe8; }

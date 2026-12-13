@@ -269,6 +269,7 @@ function relDate(s) {
   const t = Date.parse(s);
   if (isNaN(t)) return '';
   const diff = t - Date.now();
+  if (diff > 0) return diff < DAY ? rtf.format(Math.round(diff / HOUR), 'hour') : rtf.format(Math.round(diff / DAY), 'day');
   if (diff > -DAY) return rtf.format(Math.round(diff / HOUR), 'hour');
   if (diff > -30 * DAY) return rtf.format(Math.round(diff / DAY), 'day');
   if (diff > -365 * DAY) return rtf.format(Math.round(diff / (30 * DAY)), 'month');
@@ -322,7 +323,73 @@ function patchDurations(durs) {
   if (changed) { const it = currentItem(); if (it) updateHero(it); }
 }
 
+/* ---------------- Calendario del cielo (in-the-sky.org, para Madrid) ---------------- */
+const SKY_NAMES = {
+  'Mercury': 'Mercurio', 'Venus': 'Venus', 'Mars': 'Marte', 'Jupiter': 'Júpiter', 'Saturn': 'Saturno',
+  'Uranus': 'Urano', 'Neptune': 'Neptuno', 'The Moon': 'La Luna', 'Moon': 'Luna', 'The Sun': 'El Sol',
+  'The Orion Nebula': 'La nebulosa de Orión', 'The Large Magellanic Cloud': 'La Gran Nube de Magallanes',
+  'The Small Magellanic Cloud': 'La Pequeña Nube de Magallanes', 'The Pleiades': 'Las Pléyades',
+  'The Andromeda Galaxy': 'La galaxia de Andrómeda', 'The Running Man cluster': 'El cúmulo del Hombre que Corre',
+  'The Beehive Cluster': 'El cúmulo del Pesebre',
+};
+const SHOWERS = {
+  'Geminid': 'Gemínidas', 'Quadrantid': 'Cuadrántidas', 'Perseid': 'Perseidas', 'Lyrid': 'Líridas',
+  'Orionid': 'Oriónidas', 'Leonid': 'Leónidas', 'Ursid': 'Úrsidas', 'Draconid': 'Dracónidas',
+  'Eta Aquariid': 'Eta Acuáridas', 'Southern Taurid': 'Táuridas del Sur', 'Northern Taurid': 'Táuridas del Norte',
+  'Comae Berenicid': 'Coma Berenícidas', 'Delta Aquariid': 'Delta Acuáridas', 'Alpha Capricornid': 'Alfa Capricórnidas',
+};
+const nm = (x) => SKY_NAMES[x] || x;
+function skyEs(t) {
+  let m;
+  if ((m = t.match(/^(.+) meteor shower \d{4}$/))) return { t: `Lluvia de estrellas: ${SHOWERS[m[1]] || m[1]}`, i: '☄️' };
+  if ((m = t.match(/^Close approach of the Moon and (.+)$/))) return { t: `La Luna pasa cerca de ${nm(m[1])}`, i: '🌙' };
+  if ((m = t.match(/^Close approach of (.+) and (.+)$/))) return { t: `${nm(m[1])} y ${nm(m[2])} se acercan en el cielo`, i: '🪐' };
+  if ((m = t.match(/^(?:Moon at )?(Full Moon|New Moon|First Quarter|Last Quarter)$/))) {
+    return { t: { 'Full Moon': 'Luna llena', 'New Moon': 'Luna nueva', 'First Quarter': 'Luna en cuarto creciente', 'Last Quarter': 'Luna en cuarto menguante' }[m[1]], i: '🌙' };
+  }
+  if ((m = t.match(/^The Moon at (apogee|perigee)$/))) return { t: `La Luna en su ${m[1] === 'apogee' ? 'apogeo (más lejos)' : 'perigeo (más cerca)'}`, i: '🌙' };
+  if ((m = t.match(/^(.+) enters retrograde motion$/))) return { t: `${nm(m[1])} empieza su movimiento retrógrado`, i: '🪐' };
+  if ((m = t.match(/^(.+) ends retrograde motion$/))) return { t: `${nm(m[1])} termina su movimiento retrógrado`, i: '🪐' };
+  if ((m = t.match(/^(.+) at opposition$/))) return { t: `${nm(m[1])} en oposición: mejor momento para verlo`, i: '🪐' };
+  if ((m = t.match(/^(.+) at (?:solar )?conjunction$/))) return { t: `${nm(m[1])} en conjunción con el Sol`, i: '🪐' };
+  if ((m = t.match(/^(.+) at greatest elongation (east|west)$/i))) return { t: `${nm(m[1])} en su máxima elongación`, i: '🪐' };
+  if ((m = t.match(/^(.+) at highest altitude in (morning|evening) sky$/))) return { t: `${nm(m[1])}, a su mayor altura en el cielo del ${m[2] === 'morning' ? 'amanecer' : 'atardecer'}`, i: '🪐' };
+  if ((m = t.match(/^(.+) is well placed$/))) return { t: `${nm(m[1])}: buen momento para observarla`, i: '✨' };
+  if (/eclipse/i.test(t)) return { t: t.replace(/Total/i, 'Total').replace(/lunar eclipse/i, 'Eclipse de Luna').replace(/solar eclipse/i, 'Eclipse de Sol'), i: '🌑' };
+  if (/solstice/i.test(t)) return { t: 'Solsticio', i: '☀️' };
+  if (/equinox/i.test(t)) return { t: 'Equinoccio', i: '☀️' };
+  return { t, i: '🔭' };
+}
+async function skyCalendar() {
+  const url = 'https://in-the-sky.org/rss.php?feed=DFAN&latitude=40.4165&longitude=-3.70256&timezone=Europe/Madrid';
+  const items = await cached('sky', 6 * HOUR, async () => {
+    const doc = parseXml(await httpGet(url));
+    return [...doc.getElementsByTagName('item')].map((it) => {
+      const raw = childText(it, 'title').replace(/^.*?\):\s*/, '');
+      const es = skyEs(raw);
+      return {
+        tipo: 'evento', id: childText(it, 'guid'), titulo: es.t, icono: es.i, original: raw,
+        fecha: childText(it, 'pubDate'), fuente: 'Calendario del cielo · Madrid',
+        descripcion: stripHtml(childText(it, 'description')),
+      };
+    });
+  });
+  // Desde ayer en adelante, en orden cronológico
+  return items.filter((e) => Date.parse(e.fecha) > Date.now() - DAY).sort((a, b) => Date.parse(a.fecha) - Date.parse(b.fecha));
+}
+const fmtSkyDate = (s) => new Date(s).toLocaleString('es-ES', { weekday: 'long', day: 'numeric', month: 'long', hour: '2-digit', minute: '2-digit', timeZone: 'Europe/Madrid' });
+
 function cardEl(item) {
+  if (item.tipo === 'evento') {
+    const c = document.createElement('div');
+    c.className = 'card wide';
+    const d = new Date(item.fecha);
+    const day = d.toLocaleDateString('es-ES', { day: 'numeric', timeZone: 'Europe/Madrid' });
+    const mon = d.toLocaleDateString('es-ES', { month: 'short', timeZone: 'Europe/Madrid' }).replace('.', '');
+    const wd = d.toLocaleDateString('es-ES', { weekday: 'short', timeZone: 'Europe/Madrid' }).replace('.', '');
+    c.innerHTML = `<div class="thumb ev"><span class="ev-icon">${item.icono}</span><span class="ev-date"><b>${day}</b>${esc(mon)} · ${esc(wd)}</span></div><div class="label">${esc(item.titulo)}</div>`;
+    return c;
+  }
   const c = document.createElement('div');
   c.className = 'card ' + (item.tipo === 'audio' ? 'square' : 'wide');
   const dur = item.tipo === 'video' ? (item.duracion || '') : (toSecs(item.duracion) ? clock(toSecs(item.duracion)) : '');
@@ -398,8 +465,14 @@ let heroTimer;
 function updateHero(item) {
   clearTimeout(heroTimer);
   heroTimer = setTimeout(() => {
-    $('#heroSource').textContent = (item.tipo === 'audio' ? '🎧  ' : '▶  ') + item.fuente;
+    $('#heroSource').textContent = (item.tipo === 'evento' ? item.icono + '  ' : item.tipo === 'audio' ? '🎧  ' : '▶  ') + item.fuente;
     $('#heroTitle').textContent = item.titulo;
+    if (item.tipo === 'evento') {
+      $('#heroMeta').textContent = `${fmtSkyDate(item.fecha)}  ·  ${relDate(item.fecha)}`;
+      $('#heroDesc').textContent = item.descripcion || '';
+      $('#heroImg').style.backgroundImage = 'none';
+      return;
+    }
     $('#heroMeta').textContent = [item.fechaTxt || relDate(item.fecha), fmtDur(item.duracion), fmtViews(item.vistas) || item.vistasTxt,
       item.tipo === 'video' ? 'OK para ver en YouTube' : 'OK para escuchar'].filter(Boolean).join('  ·  ');
     $('#heroDesc').textContent = item.descripcion || '';
@@ -420,6 +493,7 @@ function showMsg(text, ms = 3000) {
 function select() {
   const item = currentItem();
   if (!item) return;
+  if (item.tipo === 'evento') { showMsg(`${item.icono}  ${item.titulo} — ${fmtSkyDate(item.fecha)}`, 5000); return; }
   if (item.tipo === 'video') openVideo(item); else openPlayer(item);
 }
 
@@ -691,6 +765,7 @@ function loadSection(sec, allChannels) {
       return res.flatMap((r) => (r.status === 'fulfilled' ? r.value : [])).sort(order).slice(0, sec.max || 20);
     });
   }
+  if (sec.tipo === 'cielo') return skyCalendar();
   if (sec.tipo === 'podcast') return podcastEpisodes(sec).then((eps) => eps.slice(0, sec.max || 15));
   return Promise.resolve([]);
 }

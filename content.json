@@ -3,6 +3,11 @@
   "novedades": true,
   "secciones": [
     {
+      "titulo": "🌌 Esta semana en el cielo",
+      "tipo": "cielo",
+      "arriba": true
+    },
+    {
       "titulo": "⭐ Favoritos",
       "tipo": "youtube",
       "arriba": true,
